@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AgriPilot</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>🌱 AgriPilot</h2>
+
+        <nav>
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/crops">Crop Management</a>
+            <a href="/expenses">Expenses</a>
+            <a href="/weather">Weather</a>
+            <a href="/tips">Fertilizer Tips</a>
+            <a href="/profile">My Profile</a>
+        </nav>
+
+        <a href="/logout" class="logout">Logout ↗</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Manage your agricultural activities.</p>
+            </div>
+
+            <div class="user-info">
+                <span>👨‍🌾</span>
+                <strong><%= user.name %></strong>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h1>Welcome, <%= user.name %>!</h1>
+                <p>Here's an overview of your farming activities.</p>
+            </div>
+            <span class="plant">🌾</span>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>🌱</span>
+                <h3>Total Crops</h3>
+                <h2>0</h2>
+                <p>Manage your crops</p>
+            </div>
+
+            <div class="stat-card">
+                <span>💰</span>
+                <h3>Total Expenses</h3>
+                <h2>Rs. 0</h2>
+                <p>Track farming costs</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🌤️</span>
+                <h3>Weather</h3>
+                <h2>--</h2>
+                <p>Weather information</p>
+            </div>
+
+        </section>
+
+        <section class="bottom-section">
+
+            <div class="activity-card">
+                <h3>Recent Activities</h3>
+                <p>🌱 Start by adding your first crop.</p>
+                <p>💰 Track your farming expenses.</p>
+                <p>🌤️ Check weather information.</p>
+            </div>
+
+            <div class="quick-card">
+                <h3>Quick Actions</h3>
+                <a href="/crops">+ Add New Crop</a>
+                <a href="/expenses">+ Add Expense</a>
+                <a href="/weather">View Weather</a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

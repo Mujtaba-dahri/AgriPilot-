@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farming Expenses - AgriPilot</title>
+<link rel="stylesheet" href="/css/expenses.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Farming Expenses</h1>
+        <p>Manage your farming expenses.</p>
+
+        <form action="/expenses/add" method="POST">
+
+            <label>Expense Title</label>
+            <input type="text" name="expense_title"
+                   placeholder="e.g. Seeds Purchase" required>
+
+            <label>Amount (Rs.)</label>
+            <input type="number" name="amount"
+                   placeholder="Enter amount" min="0.01"
+                   step="0.01" required>
+
+            <label>Expense Date</label>
+            <input type="date" name="expense_date" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Enter details"></textarea>
+
+            <button type="submit">Add Expense</button>
+
+        </form>
+
+        <h2>My Expenses</h2>
+
+        <% expenses.forEach(expense => { %>
+            <div class="crop-card">
+                <h3><%= expense.expense_title %></h3>
+                <p>Amount: Rs. <%= expense.amount %></p>
+                <p>Date: <%= expense.expense_date %></p>
+                <p><%= expense.description || '' %></p>
+
+                <form action="/expenses/delete/<%= expense.id %>"
+                      method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+        <% }) %>
+
+        <a href="/dashboard">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

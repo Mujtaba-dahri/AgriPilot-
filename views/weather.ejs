@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Information - AgriPilot</title>
+    <link rel="stylesheet" href="/css/weather.css">
+</head>
+<body>
+
+    <div class="weather-container">
+
+        <div class="weather-header">
+            <div>
+                <h1>Weather Information</h1>
+                <p>Stay updated with weather conditions for better farming.</p>
+            </div>
+            <a href="/dashboard">Back to Dashboard</a>
+        </div>
+
+        <div class="search-box">
+            <h2>Check Your City's Weather</h2>
+
+            <form action="/weather" method="GET">
+                <input
+                    type="text"
+                    name="city"
+                    placeholder="Enter city name (e.g. Karachi)"
+                    required
+                >
+                <button type="submit">Search Weather</button>
+            </form>
+        </div>
+
+
+<% if (error) { %>
+
+    <div class="weather-placeholder">
+        <h2>Weather Not Found</h2>
+        <p><%= error %></p>
+    </div>
+
+<% } else if (weather) { %>
+
+    <div class="weather-placeholder">
+        <h2>Weather in <%= city %></h2>
+
+        <div class="weather-icon">🌤️</div>
+
+        <div class="weather-details">
+
+            <div class="weather-item">
+                <h3>Temperature</h3>
+                <p><%= weather.temperature_2m %> °C</p>
+            </div>
+
+            <div class="weather-item">
+                <h3>Feels Like</h3>
+                <p><%= weather.apparent_temperature %> °C</p>
+            </div>
+
+            <div class="weather-item">
+                <h3>Humidity</h3>
+                <p><%= weather.relative_humidity_2m %>%</p>
+            </div>
+
+            <div class="weather-item">
+                <h3>Wind Speed</h3>
+                <p><%= weather.wind_speed_10m %> km/h</p>
+            </div>
+
+        </div>
+    </div>
+
+<% } else { %>
+
+    <div class="weather-placeholder">
+        <div class="weather-icon">🌤️</div>
+        <h2>Weather Forecast</h2>
+        <p>Search your city to view current weather information.</p>
+    </div>
+
+<% } %>
+
+
+        <p class="weather-credit">
+            Weather data by
+            <a href="https://open-meteo.com/" target="_blank">
+                Open-Meteo
+            </a>
+        </p>
+
+    </div>
+
+</body>
+</html>

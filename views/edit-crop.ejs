@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Crop - AgriPilot</title>
+    <link rel="stylesheet" href="/css/crops.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Edit Crop</h1>
+
+        <form action="/crops/edit/<%= crop.id %>" method="POST">
+
+            <label>Crop Name</label>
+            <input type="text" name="crop_name"
+                   value="<%= crop.crop_name %>" required>
+
+            <label>Crop Type</label>
+            <input type="text" name="crop_type"
+                   value="<%= crop.crop_type || '' %>">
+
+            <label>Planting Date</label>
+            <input type="date" name="planting_date"
+                   value="<%= crop.planting_date %>">
+
+            <button type="submit">Update Crop</button>
+
+        </form>
+
+        <a href="/crops">Back to Crops</a>
+    </div>
+
+</body>
+</html>

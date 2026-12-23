@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Management | AgriPilot</title>
+    <link rel="stylesheet" href="/css/crops.css">
+</head>
+<body>
+
+<header>
+    <h2>🌱 AgriPilot</h2>
+    <a href="/dashboard">Dashboard</a>
+</header>
+
+<main>
+    <h1>Crop Management</h1>
+    <p>Manage your agricultural crops.</p>
+
+    <section class="form-box">
+        <h2>Add New Crop</h2>
+
+        <form action="/crops/add" method="POST">
+
+            <label>Crop Name</label>
+            <input type="text" name="crop_name"
+                   placeholder="e.g. Wheat" required>
+
+            <label>Crop Type</label>
+            <input type="text" name="crop_type"
+                   placeholder="e.g. Cereal" required>
+
+            <label>Planting Date</label>
+            <input type="date" name="planting_date" required>
+
+            <button type="submit">Add Crop</button>
+
+        </form>
+    </section>
+
+    <section class="crop-list">
+        <h2>My Crops</h2>
+
+        <% if (crops.length === 0) { %>
+            <p>No crops added yet.</p>
+        <% } %>
+
+        <% crops.forEach(crop => { %>
+            <div class="crop-card">
+                <div>
+                    <h3><%= crop.crop_name %></h3>
+                    <p>Type: <%= crop.crop_type %></p>
+                    <p>Planting Date: <%= crop.planting_date %></p>
+                </div>
+
+                <div class="actions">
+                    <a href="/crops/edit/<%= crop.id %>">Edit</a>
+
+                    <form action="/crops/delete/<%= crop.id %>"
+                          method="POST"
+                          onsubmit="return confirm('Delete this crop?')">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Crops - AgriPilot</title>
+    <link rel="stylesheet" href="/css/search.css">
+</head>
+<body>
+
+    <div class="search-container">
+
+        <div class="search-header">
+            <div>
+                <h1>Search Your Crops</h1>
+                <p>Find your saved crops quickly by name.</p>
+            </div>
+
+            <a href="/dashboard">Back to Dashboard</a>
+        </div>
+
+        <div class="search-box">
+            <form action="/search" method="GET">
+
+                <input
+                    type="text"
+                    name="crop"
+                    placeholder="Search crop name (e.g. Wheat)"
+                    value="<%= query || '' %>"
+                    required
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+        </div>
+
+        <% if (query) { %>
+
+            <h2>Search Results for "<%= query %>"</h2>
+
+            <% if (crops.length > 0) { %>
+
+                <div class="results-grid">
+
+                    <% crops.forEach(crop => { %>
+
+                        <div class="result-card">
+                            <h3><%= crop.crop_name %></h3>
+                            <p>Type: <%= crop.crop_type || 'Not specified' %></p>
+                            <p>Planting Date: <%= crop.planting_date %></p>
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="no-results">
+                    <h3>No Crops Found</h3>
+                    <p>Try searching with another crop name.</p>
+                </div>
+
+            <% } %>
+
+        <% } else { %>
+
+            <div class="search-placeholder">
+                <div>🔍</div>
+                <h2>Find Your Crops</h2>
+                <p>Enter a crop name above to see your saved records.</p>
+            </div>
+
+        <% } %>
+
+    </div>
+
+</body>
+</html>
